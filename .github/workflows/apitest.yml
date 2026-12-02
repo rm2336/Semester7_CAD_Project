@@ -24,7 +24,9 @@ jobs:
         run: uv python install 3.12
 
       - name: Install dependencies
+        working-directory: Backend
         run: uv sync --frozen
 
       - name: Run tests
+        working-directory: Backend
         run: uv run pytest -v
