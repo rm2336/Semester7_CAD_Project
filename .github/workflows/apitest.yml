@@ -28,5 +28,4 @@ jobs:
         run: uv sync --frozen
 
       - name: Run tests
-        working-directory: Backend
-        run: uv run pytest -v
+        run: uv run --directory Backend pytest Tests -v
