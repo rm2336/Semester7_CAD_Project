@@ -3,8 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from .database import SessionLocal, engine
-
-import models, schemas
+from . import models, schemas
 
 models.Base.metadata.create_all(bind=engine)
 
