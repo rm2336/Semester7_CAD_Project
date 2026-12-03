@@ -1,6 +1,8 @@
 from fastapi.testclient import TestClient
 from main import app
 
+# Test comment
+
 client = TestClient(app)
 
 def test_read_root():
