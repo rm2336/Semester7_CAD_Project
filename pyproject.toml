@@ -12,6 +12,9 @@ dependencies = [
     "sqlalchemy>=2.1.9",
 ]
 
+[tool.uv.build-backend]
+module-root = ""
+
 [tool.fastapi]
 entrypoint = "Backend.main:app"
 
