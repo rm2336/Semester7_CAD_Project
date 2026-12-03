@@ -12,6 +12,9 @@ dependencies = [
     "sqlalchemy>=2.1.9",
 ]
 
+[tool.fastapi]
+entrypoint = "Backend.main:app"
+
 [project.scripts]
 backend = "Backend:main"
 
