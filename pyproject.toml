@@ -14,6 +14,7 @@ dependencies = [
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = "Backend"
 
 [tool.fastapi]
 entrypoint = "Backend.main:app"
