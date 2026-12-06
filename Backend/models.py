@@ -8,3 +8,18 @@ class Recipe(Base):
     name = Column(String, index=True, unique=True)
     description = Column(String, index=True)
 
+class Ingredient(Base):
+    __tablename__ = "ingredients"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, index=True, unique=True)
+    price = Column(float)
+
+class Recipe_Ingredient(Base):
+    __tablename__ = "recipe_ingredients"
+
+    ingredient_id = Column(Integer, primary_key=True)
+    recipe_id = Column(Integer, primary_key=True, index=True)
+    quantity =  Column(Integer)
+
+

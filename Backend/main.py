@@ -36,11 +36,22 @@ def get_recipes(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
     recipes = db.query(models.Recipe).offset(skip).limit(limit).all()
     return recipes
 
+@app.get("/ingredients/", response_model=list[schemas.Ingredient])
+def get_ingredients(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
+    ingredients = db.query(models.Ingredient).offset(skip).limit(limit).all()
+    return ingredients
+
 @app.get("/recipes/{recipeId}", response_model = schemas.Recipe)
 def get_recipe(recipeId: int, db: Session=Depends(get_db)):
     recipe = db.query(models.Recipe).filter(models.Recipe.id == recipeId).first()
     if recipe is None:
         raise HTTPException(status_code=404, detail="Recipe not found.")
+
+@app.get("/ingredients/{ingredientId}", response_model = schemas.Ingredient)
+def get_ingredient(ingredientId: int, db: Session=Depends(get_db)):
+    ingredient = db.query(models.Ingredient).filter(models.Ingredient.id == ingredientId).first()
+    if ingredient is None:
+        raise HTTPException(status_code=404, detail="Ingredient not found.")
 
 @app.post("/recipes/", response_model=schemas.Recipe)
 def post_recipe(recipe: schemas.RecipeCreate, db: Session = Depends(get_db)):
@@ -49,6 +60,14 @@ def post_recipe(recipe: schemas.RecipeCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(db_recipe)
     return db_recipe
+
+@app.post("/ingredients/", response_model=schemas.Ingredient)
+def post_ingredient(ingredient: schemas.IngredientCreate, db: Session = Depends(get_db)):
+    db_ingredient = models.Ingredient(**ingredient.dict())
+    db.add(db_ingredient)
+    db.commit()
+    db.refresh(db_ingredient)
+    return db_ingredient
 
 @app.put("/recipes/{recipeId}")
 def put_recipe(recipeId: int, recipe: schemas.RecipeCreate, db: Session=Depends(get_db)):
@@ -61,6 +80,14 @@ def put_recipe(recipeId: int, recipe: schemas.RecipeCreate, db: Session=Depends(
     db.refresh(db_item)
     return db_item
 
+@app.put("/ingredients/{ingredientId}")
+def put_ingredient(ingredientId: int, ingredient: schemas.IngredientCreate, db: Session=Depends(get_db)):
+    db_ingredient = db.query(models.Ingredient).filter(models.Ingredient.id == ingredientId).first()
+    if db_ingredient is None:
+        raise HTTPException(status_code=404, detail="Ingredient not found.")
+    for field, value in ingredient.dict().items():
+        setattr(db_ingredient, field, value)
+
 @app.delete("/recipes/{recipeId}")
 def delete_recipe(recipeId: int, db: Session=Depends(get_db)):
     recipe = db.query(models.Recipe).filter(models.Recipe.id == recipeId).first()
@@ -69,6 +96,15 @@ def delete_recipe(recipeId: int, db: Session=Depends(get_db)):
     db.delete(recipe)
     db.commit()
     return {"message": "Recipe successfully deleted."}
+
+@app.delete("/ingredients/{ingredientId}")
+def delete_ingredient(ingredientId: int, db: Session=Depends(get_db)):
+    ingredient = db.query(models.Ingredient).filter(models.Ingredient.id == ingredientId).first()
+    if ingredient is None:
+        raise HTTPException(status_code=404, detail="Ingredient not found.")
+    db.delete(ingredient)
+    db.commit()
+    return {"message": "Ingredient successfully deleted."}
 
 message = get_root()
 print(message["message"])
