@@ -8,6 +8,3 @@ __pycache__/
 # Ignore diagrams
 *.d2
 *.svg
-
-# Ignore database
-Backend/sqldatabase.db
