@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, Float
 from .database import Base
 
 class Recipe(Base):
@@ -13,7 +13,7 @@ class Ingredient(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True, unique=True)
-    price = Column(float)
+    price = Column(Float)
 
 class Recipe_Ingredient(Base):
     __tablename__ = "recipe_ingredients"

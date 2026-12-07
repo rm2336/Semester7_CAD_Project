@@ -53,6 +53,20 @@ def get_ingredient(ingredientId: int, db: Session=Depends(get_db)):
     if ingredient is None:
         raise HTTPException(status_code=404, detail="Ingredient not found.")
 
+@app.get("/recipes/{recipeId}/ingredients", response_model = list[schemas.Ingredient])
+def get_recipe_ingredients(recipeId: int, db: Session=Depends(get_db)):
+    ingredients = (db.query(models.Recipe).join(models.Recipe_Ingredient, models.Recipe_Ingredient.recipe_id)
+              .filter(models.Recipe_Ingredient.recipe_id == recipeId ))
+    return ingredients
+
+@app.get("/recipes/{recipeId}/ingredients/{ingredientId}", response_model = schemas.Ingredient)
+def get_recipe_ingredient(recipeId: int, ingredientId: int, db: Session=Depends(get_db)):
+    ingredient = (db.query(models.Recipe).join(models.Recipe_Ingredient, models.Recipe_Ingredient.recipe_id)
+                .filter(models.Recipe_Ingredient.recipe_id == recipeId)
+                .filter(models.Ingredient.id == ingredientId).first())
+    if ingredient is None:
+        raise HTTPException(status_code=404, detail="Ingredient not found.")
+
 @app.post("/recipes/", response_model=schemas.Recipe)
 def post_recipe(recipe: schemas.RecipeCreate, db: Session = Depends(get_db)):
     db_recipe = models.Recipe(**recipe.dict())

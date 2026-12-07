@@ -3,11 +3,19 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import TableViewer from './TableViewer.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
   const [count, setCount] = useState(0)
+  const columns = [
+      {key: "id", label: "ID"},
+      {key: "name", label: "Name"}
+  ];
+  const data = [
+      {id: 1, name: "Jack"}
+  ];
   useEffect(() => {
     fetch(`${API_URL}/recipes/`)
         .then(r => r.json())
@@ -24,23 +32,8 @@ function App() {
             Register to get started.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-        </button>
+        <TableViewer columns={columns} data={data}/>
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="social">
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
     </>
   )
 }

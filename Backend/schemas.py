@@ -21,9 +21,9 @@ class Ingredient(IngredientBase):
     id: int
 
 class RecipeIngredientBase(BaseModel):
-    recipe_id = int
-    ingredient_id = int
-    quantity = int
+    recipe_id: int
+    ingredient_id: int
+    quantity: int
 
 class RecipeIngredientCreate(RecipeIngredientBase):
     pass
