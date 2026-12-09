@@ -5,7 +5,7 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
         name: '',
         description: '',
     });
-
+    const [selectedIngredients, setSelectedIngredients] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
 
     const handleChange = (e) => {
@@ -64,6 +64,19 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
         }
     };
 
+    // ticking an ingredient checkbox
+    const handleCheckbox = (ingredientId) => (e) => {
+        if (e.target.checked) {
+            setSelectedIngredients((prev) =>
+            [...prev, { ingredientId }]);
+        } else {
+            setSelectedIngredients((prev) =>
+                prev.filter((item) => item.id !== ingredientId)
+            );
+        }
+        console.log('Selected ingredients: ', selectedIngredients);
+    }
+
     return (
         <div>
             <h1>Add Recipe</h1>
@@ -98,7 +111,7 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
             <ul>
                 {searchResults.map((item) => (
                     <li key={item.id}>{item.name}
-                        <input type="checkbox"/>
+                        <input type="checkbox" onChange={handleCheckbox(item.id)}/>
                         <input type="number" placeholder="Quantity"/>
                     </li>
                 ))}
