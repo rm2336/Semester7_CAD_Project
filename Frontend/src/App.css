@@ -6,6 +6,30 @@ td:hover {
     color: red;
 }
 
+body {
+    background: linear-gradient(-45deg, burlywood, bisque, brown);
+    background-size: 200%;
+    animation: gradientShift 10s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 50% 50%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 25% 50%:
+    }
+    100% {
+        background-position: 0% 50%:
+    }
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;

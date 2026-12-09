@@ -1,0 +1,108 @@
+import { useState } from 'react';
+
+export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
+    const [formData, setFormData] = useState({
+        name: '',
+        description: '',
+    });
+
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
+    const searchIngredients = (e) => {
+        setSearchTerm(e.target.value);
+    };
+
+    const [status, setStatus] = useState('idle');
+    const [errorMessage, setErrorMessage] = useState('');
+    const searchResults = ingredients.filter((result) =>
+        result.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    console.log("Ingredients passed to RecipeForm: ", ingredients)
+    console.log("Search results: ", searchResults);
+
+    // submitting form to /recipes/
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setStatus('submitting');
+
+        try {
+            const baseUrl = import.meta.env.VITE_API_URL;
+
+            const response = await fetch(baseUrl + "/recipes/", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status}`);
+            }
+
+            const result = await response.json();
+            console.log('Success', result);
+
+            setStatus('success');
+            setFormData({name: '', price: ''});
+            setErrorMessage('');
+            if(onFormSuccess) {
+                onFormSuccess();
+            }
+        } catch (error) {
+            console.error('Failure: ', error);
+            setStatus('error');
+            setErrorMessage(error.message || 'Error occurred.');
+        }
+    };
+
+    return (
+        <div>
+            <h1>Add Recipe</h1>
+            <form onSubmit={handleSubmit}>
+                <label>Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Enter name"
+                    required
+                    disabled={status === 'submitting'}
+                />
+                <label>Description</label>
+                <input
+                    type="text"
+                    id="description"
+                    name="description"
+                    value={formData.description}
+                    onChange={handleChange}
+                    placeholders="Enter description"
+                    required
+                    disabled={status === 'submitting'}
+                />
+                <button type="submit">Submit</button>
+                {status === 'success' && <p>Recipe added to list.</p>}
+                {status === 'error' && <p>Error: {errorMessage}</p>}
+            </form>
+            <input type="text" id="query" name="query" value={searchTerm} onChange={searchIngredients} placeholder="Search ingredients"/>
+            <ul>
+                {searchResults.map((item) => (
+                    <li key={item.id}>{item.name}
+                        <input type="checkbox"/>
+                        <input type="number" placeholder="Quantity"/>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )
+}
