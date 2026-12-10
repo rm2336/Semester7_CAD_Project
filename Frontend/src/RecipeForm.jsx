@@ -41,7 +41,14 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    name: formData.name,
+                    description: formData.description,
+                    ingredients: selectedIngredients.map((item) => ({
+                        ingredient_id: item.ingredientId,
+                        quantity: Number(item.quantity),
+                    })),
+                }),
             });
 
             if (!response.ok) {
@@ -78,7 +85,7 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
 
     useEffect(() => {
         console.log('Selected ingredients: ', selectedIngredients);
-    });
+    }, [selectedIngredients]);
 
     return (
         <div>
