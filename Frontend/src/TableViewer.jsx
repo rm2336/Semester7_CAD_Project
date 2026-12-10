@@ -8,13 +8,13 @@ export default function TableViewer({ columns, data, endpoint }) {
         try {
             const baseUrl = import.meta.env.VITE_API_URL;
 
-            const response = await fetch(baseUrl + endpoint, {
+            const response = await fetch(baseUrl + endpoint + itemId, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    recipeId: itemId}),
+                    recipeId: Number(itemId)}),
                 });
 
             if (!response.ok) {
@@ -46,7 +46,7 @@ export default function TableViewer({ columns, data, endpoint }) {
                                 <td key={column.key}>{row[column.key]}</td>
                                 ))}
                                 <td>
-                                    <button>Delete</button>
+                                    <button onClick={() => deleteRecord(row.id)}>Delete</button>
                                 </td>
                         </tr>
                         ))}
