@@ -75,12 +75,24 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
     const handleCheckbox = (ingredientId) => (e) => {
         if (e.target.checked) {
             setSelectedIngredients((prev) =>
-            [...prev, { ingredientId }]);
+            [...prev, { ingredientId, quantity: '' }]);
         } else {
             setSelectedIngredients((prev) =>
                 prev.filter((item) => item.ingredientId !== ingredientId)
             );
         }
+    }
+
+    // modifying ingredient quantity
+    const handleNumberInput = (ingredientId) => (e) => {
+        const quantity = e.target.value;
+        setSelectedIngredients((prev) =>
+        prev.map((item) =>
+            item.ingredientId === ingredientId
+            ? { ...item, quantity }
+            : item
+            )
+        );
     }
 
     useEffect(() => {
@@ -117,13 +129,13 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
                 {status === 'success' && <p>Recipe added to list.</p>}
                 {status === 'error' && <p>Error: {errorMessage}</p>}
             </form>
-            <input type="text" id="query" name="query" value={searchTerm} onChange={searchIngredients}  placeholder="Search ingredients"/>
+            <input type="text" min="0" id="query" name="query" value={searchTerm} onChange={searchIngredients}  placeholder="Search ingredients"/>
             <ul>
                 {searchResults.map((item) => (
                     <li key={item.id}>{item.name}
                         <input type="checkbox" onChange={handleCheckbox(item.id)}
                         checked={selectedIngredients.some((selected) => selected.ingredientId === item.id)} />
-                        <input type="number" placeholder="Quantity"/>
+                        <input type="number" placeholder="Quantity" onChange={handleNumberInput(item.id)}/>
                     </li>
                 ))}
             </ul>

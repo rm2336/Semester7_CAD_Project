@@ -90,8 +90,8 @@ def post_recipe(recipe: schemas.RecipeCreate, db: Session = Depends(get_db)):
     db.flush()
     for item in ingredients:
         db.add(models.Recipe_Ingredient(
+            recipe_id=db_recipe.id,
             ingredient_id = item["ingredient_id"],
-            recipe_id = db_recipe.id,
             quantity = item["quantity"]
         ))
     db.commit()
