@@ -130,6 +130,10 @@ def delete_recipe(recipeId: int, db: Session=Depends(get_db)):
     recipe = db.query(models.Recipe).filter(models.Recipe.id == recipeId).first()
     if recipe is None:
         raise HTTPException(status_code=404, detail="Recipe not found.")
+    # Delete any rows in the recipe_ingredients table containing the passed recipeId
+    db.query(models.Recipe_Ingredient).filter(
+        models.Recipe_Ingredient.recipe_id == recipeId
+    ).delete()
     db.delete(recipe)
     db.commit()
     return {"message": "Recipe successfully deleted."}

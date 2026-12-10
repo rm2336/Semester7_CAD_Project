@@ -10,13 +10,20 @@ import RecipeForm from './RecipeForm.jsx'
 const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
-  const [count, setCount] = useState(0)
   const columns = [
       {key: "id", label: "ID"},
       {key: "name", label: "Name"},
       {key: "price", label: "Price"}
   ];
+  const recipeColumns = [
+      {key: "id", label: "ID"},
+      {key: "name", label: "Name"},
+      {key: "description", label: "Description"},
+  ];
   const [data, setData] = useState([]);
+  const [recipeData, setRecipeData] = useState([]);
+  const recipeEndpoint = "/recipes/";
+  const ingredientEndpoint = "/ingredients/";
 
   const fetchIngredients = async() => {
       fetch(`${API_URL}/ingredients/`)
@@ -26,11 +33,18 @@ function App() {
         })
         .catch(console.error);
   };
-  useEffect(() => {
+
+  const fetchRecipes = async() => {
     fetch(`${API_URL}/recipes/`)
-        .then(r => r.json())
-        .then(data => console.log("Backend: ", data))
-        .catch(err => console.error(err))
+        .then((response) => response.json())
+        .then((body) => {
+            if (Array.isArray(body)) setRecipeData(body);
+        })
+        .catch(console.error);
+  };
+
+  useEffect(() => {
+    fetchRecipes();
     fetchIngredients();
   }, []);
 
@@ -44,8 +58,9 @@ function App() {
             Register to get started.
           </p>
         </div>
+        <TableViewer columns={recipeColumns} data={recipeData} endpoint={recipeEndpoint}/>
         <IngredientForm onFormSuccess={fetchIngredients}/>
-        <TableViewer columns={columns} data={data}/>
+        <TableViewer columns={columns} data={data} endpoint={ingredientEndpoint}/>
         <RecipeForm ingredients={data}/>
       </section>
     </>
