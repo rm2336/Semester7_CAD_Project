@@ -146,7 +146,7 @@ def delete_ingredient(ingredientId: int, db: Session=Depends(get_db)):
     # Only delete if no recipes are associated with the ingredient
     recipes = db.query(models.Recipe_Ingredient).filter(
         models.Recipe_Ingredient.ingredient_id == ingredientId
-    )
+    ).first()
     print(recipes)
     if recipes is None:
         db.query(models.Recipe_Ingredient).filter(models.Recipe_Ingredient.ingredient_id == ingredientId).delete()
