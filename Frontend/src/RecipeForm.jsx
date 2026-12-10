@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
     const [formData, setFormData] = useState({
@@ -71,11 +71,14 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
             [...prev, { ingredientId }]);
         } else {
             setSelectedIngredients((prev) =>
-                prev.filter((item) => item.id !== ingredientId)
+                prev.filter((item) => item.ingredientId !== ingredientId)
             );
         }
-        console.log('Selected ingredients: ', selectedIngredients);
     }
+
+    useEffect(() => {
+        console.log('Selected ingredients: ', selectedIngredients);
+    });
 
     return (
         <div>
@@ -107,11 +110,12 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
                 {status === 'success' && <p>Recipe added to list.</p>}
                 {status === 'error' && <p>Error: {errorMessage}</p>}
             </form>
-            <input type="text" id="query" name="query" value={searchTerm} onChange={searchIngredients} placeholder="Search ingredients"/>
+            <input type="text" id="query" name="query" value={searchTerm} onChange={searchIngredients}  placeholder="Search ingredients"/>
             <ul>
                 {searchResults.map((item) => (
                     <li key={item.id}>{item.name}
-                        <input type="checkbox" onChange={handleCheckbox(item.id)}/>
+                        <input type="checkbox" onChange={handleCheckbox(item.id)}
+                        checked={selectedIngredients.some((selected) => selected.ingredientId === item.id)} />
                         <input type="number" placeholder="Quantity"/>
                     </li>
                 ))}
