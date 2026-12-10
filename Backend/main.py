@@ -82,8 +82,8 @@ def get_recipe_ingredient(recipeId: int, ingredientId: int, db: Session=Depends(
 def post_recipe(recipe: schemas.RecipeCreate, db: Session = Depends(get_db)):
     #https://pydantic.dev/docs/validation/dev/api/pydantic/base_model/#pydantic.BaseModel.model_dump
     # Model dump helps split the data into chunks that are individually compatible with the two tables
-    db_recipe = models.Recipe(**recipe.dict())
     data = recipe.model_dump()
+    db_recipe = models.Recipe(**data)
     # remove data incompatible with the recipe table
     ingredients = data.pop("ingredients")
     db.add(db_recipe)
