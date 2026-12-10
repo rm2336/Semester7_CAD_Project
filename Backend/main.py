@@ -147,10 +147,11 @@ def delete_ingredient(ingredientId: int, db: Session=Depends(get_db)):
     recipes = db.query(models.Recipe_Ingredient).filter(
         models.Recipe_Ingredient.ingredient_id == ingredientId
     )
+    print(recipes)
     if recipes is None:
         db.query(models.Recipe_Ingredient).filter(models.Recipe_Ingredient.ingredient_id == ingredientId).delete()
     else:
-        return {"message": "Ingredient cannot be deleted as there are recipes currently listing it."}
+        raise HTTPException(status_code=404, detail="Ingredient cannot be deleted as there are recipes currently listing it.")
     db.delete(ingredient)
     db.commit()
     return {"message": "Ingredient successfully deleted."}
