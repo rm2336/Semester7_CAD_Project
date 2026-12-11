@@ -10,6 +10,9 @@ from . import models, schemas, recipe_calculator
 # Get the database URL
 DATABASE_URL = os.environ["DATABASE_URL"]
 
+# Store prices in below variable
+recipe_prices = []
+
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True
@@ -48,7 +51,8 @@ def get_recipes(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
     ingredients = db.query(models.Ingredient).offset(skip).limit(limit).all()
     recipe_ingredients = db.query(models.Recipe_Ingredient).offset(skip).limit(limit).all()
     # Activate custom library
-    recipe_calculator.calculate_recipe_cost(recipes, ingredients, recipe_ingredients)
+    recipe_prices = recipe_calculator.calculate_recipe_cost(recipes, ingredients, recipe_ingredients)
+    print(f'Recipe prices: {recipe_prices}')
     return recipes
 
 @app.get("/ingredients/", response_model=list[schemas.Ingredient])
