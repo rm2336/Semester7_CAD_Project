@@ -6,6 +6,7 @@ import './App.css'
 import TableViewer from './TableViewer.jsx'
 import IngredientForm from './IngredientForm.jsx'
 import RecipeForm from './RecipeForm.jsx'
+import RecipeViewer from './RecipeViewer.jsx'
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -20,6 +21,14 @@ function App() {
       {key: "name", label: "Name"},
       {key: "description", label: "Description"},
   ];
+
+  const recipeViewerColumns = [
+      {key: "id", label: "ID"},
+      {key: "name", label: "Name"},
+      {key: "description", label: "Description"},
+      {key: "price", label: "Price"},
+  ];
+
   const [data, setData] = useState([]);
   const [recipeData, setRecipeData] = useState([]);
   const recipeEndpoint = "/recipes/";
@@ -62,6 +71,7 @@ function App() {
         <IngredientForm onFormSuccess={fetchIngredients}/>
         <TableViewer columns={columns} data={data} endpoint={ingredientEndpoint} requestParameter='ingredientId' requestParameter2='name' requestParameter3='price'/>
         <RecipeForm ingredients={data}/>
+        <RecipeViewer columns={recipeViewerColumns} data={recipeData}/>
       </section>
     </>
   )

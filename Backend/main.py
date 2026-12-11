@@ -55,6 +55,9 @@ def get_recipes(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
     print(f'Recipe prices: {recipe_prices}')
     return recipes
 
+@app.get("/prices/")
+def get_prices(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
+    return recipe_prices
 @app.get("/ingredients/", response_model=list[schemas.Ingredient])
 def get_ingredients(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
     ingredients = db.query(models.Ingredient).offset(skip).limit(limit).all()
