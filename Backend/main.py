@@ -45,7 +45,9 @@ def get_root():
 @app.get("/recipes/", response_model=list[schemas.Recipe])
 def get_recipes(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
     recipes = db.query(models.Recipe).offset(skip).limit(limit).all()
-    recipe_calculator.calculate_recipe_cost(recipes)
+    ingredients = db.query(models.Ingredient).offset(skip).limit(limit).all()
+    # Activate custom library
+    recipe_calculator.calculate_recipe_cost(recipes, ingredients)
     return recipes
 
 @app.get("/ingredients/", response_model=list[schemas.Ingredient])
