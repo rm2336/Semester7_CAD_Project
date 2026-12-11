@@ -58,9 +58,9 @@ function App() {
             Register to get started.
           </p>
         </div>
-        <TableViewer columns={recipeColumns} data={recipeData} endpoint={recipeEndpoint}/>
+        <TableViewer columns={recipeColumns} data={recipeData} endpoint={recipeEndpoint} requestParameter='recipeId' requestParameter2='name' requestParameter3='description'/>
         <IngredientForm onFormSuccess={fetchIngredients}/>
-        <TableViewer columns={columns} data={data} endpoint={ingredientEndpoint}/>
+        <TableViewer columns={columns} data={data} endpoint={ingredientEndpoint} requestParameter='ingredientId' requestParameter2='name' requestParameter3='price'/>
         <RecipeForm ingredients={data}/>
       </section>
     </>

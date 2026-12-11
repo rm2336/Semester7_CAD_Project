@@ -124,6 +124,9 @@ def put_ingredient(ingredientId: int, ingredient: schemas.IngredientCreate, db: 
         raise HTTPException(status_code=404, detail="Ingredient not found.")
     for field, value in ingredient.dict().items():
         setattr(db_ingredient, field, value)
+    db.commit()
+    db.refresh(db_ingredient)
+    return db_ingredient
 
 @app.delete("/recipes/{recipeId}")
 def delete_recipe(recipeId: int, db: Session=Depends(get_db)):
