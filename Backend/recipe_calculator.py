@@ -38,7 +38,7 @@ def calculate_recipe_cost(data: dict, ingredientData: dict, recipeIngredientsDat
             print(f'Recipe Ingredient: {recipe_ingredient}, Key: {key}, Value: {value}')
 
     price = {ingredient["id"]: ingredient["price"] for ingredient in ingredient_data}
-    totals = {recipe["id"]: 0.0 for recipe in data}
+    totals = {recipe["id"]: 0.0 for recipe in recipe_data}
 
     for link in recipe_ingredients_data:
         unit_price = price.get(link["ingredient_id"], 0.0)
