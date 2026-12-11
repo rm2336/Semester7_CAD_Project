@@ -5,7 +5,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker, declarative_base
 
 from .database import SessionLocal, engine
-from . import models, schemas
+from . import models, schemas, recipe_calculator
 
 # Get the database URL
 DATABASE_URL = os.environ["DATABASE_URL"]
@@ -45,6 +45,7 @@ def get_root():
 @app.get("/recipes/", response_model=list[schemas.Recipe])
 def get_recipes(skip: int=0, limit: int=50, db: Session=Depends(get_db)):
     recipes = db.query(models.Recipe).offset(skip).limit(limit).all()
+    recipe_calculator.calculate_recipe_cost(recipes)
     return recipes
 
 @app.get("/ingredients/", response_model=list[schemas.Ingredient])
