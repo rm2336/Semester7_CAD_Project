@@ -42,7 +42,7 @@ def calculate_recipe_cost(data: dict, ingredientData: dict, recipeIngredientsDat
 
     for link in recipe_ingredients_data:
         unit_price = price.get(link["ingredient_id"], 0.0)
-        totals["recipe_id"] = totals.get(link["recipe_id"], 0.0) + unit_price * link["quantity"]
+        totals[link["recipe_id"]] = totals.get(link["recipe_id"], 0.0) + unit_price * link["quantity"]
 
     return [
         {"id": recipe["id"], "name": recipe["name"], "price": totals.get(recipe["id"], 0.0)}
