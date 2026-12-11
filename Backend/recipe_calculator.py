@@ -10,6 +10,10 @@ def calculate_recipe_cost(data: dict, ingredientData: dict, recipeIngredientsDat
     print(f'Received data: {data}')
     print(f'Received data: {ingredientData}')
     print(f'Received data: {recipeIngredientsData}')
+    # Mitigation for React Strict mode that performs operations twice
+    recipe_data.clear()
+    ingredient_data.clear()
+    recipe_ingredients_data.clear()
     for recipe in data:
         mapper = inspect(recipe).mapper
         row_dict = {attr.key: getattr(recipe, attr.key) for attr in mapper.column_attrs}
