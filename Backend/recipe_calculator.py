@@ -3,8 +3,10 @@ from sqlalchemy import inspect
 recipe_data = []
 ingredient_data = []
 recipe_ingredients_data = []
+recipe_costs = []
 
 def calculate_recipe_cost(data: dict, ingredientData: dict, recipeIngredientsData: dict):
+    recipe_costs = []
     print(f'Received data: {data}')
     print(f'Received data: {ingredientData}')
     print(f'Received data: {recipeIngredientsData}')
@@ -30,8 +32,19 @@ def calculate_recipe_cost(data: dict, ingredientData: dict, recipeIngredientsDat
     for ingredient in ingredient_data:
         for key, value in ingredient.items():
             print(f'Ingredient: {ingredient}, Key: {key}, Value: {value}')
-            
+
     for recipe_ingredient in recipe_ingredients_data:
         for key, value in recipe_ingredient.items():
             print(f'Recipe Ingredient: {recipe_ingredient}, Key: {key}, Value: {value}')
-    return 0
+
+    price = {ingredient.id: ingredient.price for ingredient in ingredient_data}
+    totals = {recipe.id: 0.0 for recipe in data}
+
+    for link in recipe_ingredients_data:
+        unit_price = price.get(link.ingredientId, 0.0)
+        totals[link.recipe_id] = totals.get(link.recipe_id, 0.0) + unit_price * link.quantity
+
+    return [
+        {"id": recipe.id, "name": recipe.name, "price": totals.get(recipe.id, 0.0)}
+        for recipe in data
+    ]
