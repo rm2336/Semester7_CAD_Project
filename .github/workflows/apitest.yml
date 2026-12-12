@@ -29,5 +29,5 @@ jobs:
       - name: Run tests
         run: uv run pytest Tests -v
         env:
-          DATABASE_URL: sqlite>///./test_api.db
+          DATABASE_URL: sqlite:///./test_api.db
           PYTHONPATH: .
