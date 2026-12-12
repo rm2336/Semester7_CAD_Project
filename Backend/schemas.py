@@ -1,8 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, PositiveInt, PositiveFloat, Field
+# https://pydantic.dev/docs/validation/2.2/usage/types/string_types/
 
 class RecipeIngredientBase(BaseModel):
-    ingredient_id: int
-    quantity: int
+    ingredient_id: PositiveInt
+    quantity: PositiveInt
 
 class RecipeIngredientCreate(RecipeIngredientBase):
     pass
@@ -11,24 +12,24 @@ class RecipeIngredient(RecipeIngredientBase):
     pass
 
 class RecipeBase(BaseModel):
-    name: str
-    description: str = None
+    name: str = Field(min_length=1, strip_whitespace=True)
+    description: str | None = Field(default=None, min_length=1, strip_whitespace=True)
 
 class RecipeCreate(RecipeBase):
-    ingredients: list[RecipeIngredient] = []
+    ingredients: list[RecipeIngredient] = Field(min_length=1)
 
 class Recipe(RecipeBase):
-    id: int
+    id: PositiveInt
 
 class IngredientBase(BaseModel):
-    name: str
-    price: float
+    name: str = Field(min_length=1, strip_whitespace=True)
+    price: PositiveFloat
 
 class IngredientCreate(IngredientBase):
     pass
 
 class Ingredient(IngredientBase):
-    id: int
+    id: PositiveInt
 
 class Config:
     orm_mode = True
