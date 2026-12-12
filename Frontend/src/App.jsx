@@ -26,7 +26,6 @@ function App() {
       {key: "id", label: "ID"},
       {key: "name", label: "Name"},
       {key: "description", label: "Description"},
-      {key: "price", label: "Price"},
   ];
 
   const [data, setData] = useState([]);

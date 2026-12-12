@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function TableViewer({ columns, data }) {
 
@@ -7,7 +7,7 @@ export default function TableViewer({ columns, data }) {
       (Array.isArray(priceData) ? priceData : []).map((item) => [item.id, item.price])
   );
 
-  const fetchPrices = async() => {
+  useEffect(() => {
       const API_URL = import.meta.env.VITE_API_URL;
     fetch(`${API_URL}/prices/`)
         .then((response) => response.json())
@@ -15,9 +15,7 @@ export default function TableViewer({ columns, data }) {
             if (Array.isArray(body)) setPriceData(body);
         })
         .catch(console.error);
-  };
-
-  fetchPrices();
+  }, []);
 
     return  (
         <div>
@@ -31,14 +29,14 @@ export default function TableViewer({ columns, data }) {
                     </tr>
                 </thead>
                 <tbody>
-                    {(Array.isArray(data) ? data : []).map((row) => {
+                    {(Array.isArray(data) ? data : []).map((row) => (
                         <tr key={row.id}>
                             {columns.map((column) => (
                                 <td key={column.key}>{row[column.key]}</td>
                                 ))}
                                 <td>{priceById[row.id] ?? ""}</td>
                         </tr>
-                        })}
+                        ))}
                 </tbody>
             </table>
         </div>
