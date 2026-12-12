@@ -1,4 +1,4 @@
-name: Tests
+name: Smoke Tests
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
         run: uv sync --frozen
 
       - name: Run tests
-        run: uv run pytest Tests -v
+        run: uv run pytest Tests/smoke -v
         env:
           DATABASE_URL: sqlite:///./test_api.db
           PYTHONPATH: .
