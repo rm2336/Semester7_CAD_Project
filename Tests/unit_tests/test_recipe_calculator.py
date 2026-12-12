@@ -1,6 +1,3 @@
-import pytest
-
-import recipe_calculator
 from Backend.recipe_calculator import calculate_recipe_cost
 from Backend.models import Ingredient, Recipe, Recipe_Ingredient
 
