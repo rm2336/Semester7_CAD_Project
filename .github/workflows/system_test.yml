@@ -29,6 +29,6 @@ jobs:
       - name: Run tests
         run: uv run pytest Tests/system_tests -v
         env:
+          BASE_URL: ${{ vars.BASE_URL }}
           DATABASE_URL: sqlite://
           PYTHONPATH: .
-          BASE_URL: ${{ vars.BASE_URL }}
