@@ -39,9 +39,37 @@ def client(db):
 
 def test_create_ingredient(client):
     response = client.post("/ingredients/", json={"name": "Flour", "price": 2})
-
     assert response.status_code == 200
     body = response.json()
     assert body["name"] == "Flour"
     assert body["price"] == 2
     assert isinstance(body["id"], int)
+
+def test_read_ingredient(client):
+    response = client.post("/ingredients/", json={"name": "Flour", "price": 2})
+    assert response.status_code == 200
+    response2 = client.get("/ingredients/")
+    body = response2.json()
+    assert response2.status_code == 200
+    for item in body:
+        assert item["name"] == "Flour"
+        assert item["price"] == 2
+        assert item["id"] == 1
+
+def test_delete_ingredient(client):
+    response = client.post("/ingredients/", json={"name": "Flour", "price": 2})
+    assert response.status_code == 200
+    response2 = client.delete("/ingredients/1")
+    body = response2.json()
+    assert response2.status_code == 200
+    assert body == {'message': 'Ingredient successfully deleted.'}
+
+def test_update_ingredient(client):
+    response = client.post("/ingredients/", json={"name": "Flour", "price": 2})
+    assert response.status_code == 200
+    response2 = client.put("/ingredients/1", json={"name": "Maple Syrup", "price": 10})
+    body = response2.json()
+    assert response2.status_code == 200
+    assert body["price"] == 10.0
+    assert body["id"] == 1
+    assert body["name"] == "Maple Syrup"
