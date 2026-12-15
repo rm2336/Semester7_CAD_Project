@@ -118,9 +118,9 @@ def test_update_recipe(client):
     assert response.status_code == 200
     response2 = client.post("/ingredients/", json={"name": "Milk", "price": 1})
     assert response2.status_code == 200
-    #response3 = client.post("/recipes/", json={"name": "Pancakes", "description": "Sweet treats.",
-        #"ingredients": [{"ingredient_id": 1, "quantity": 4}, {"ingredient_id": 2, "quantity": 2}]})
-    #assert response3.status_code == 200
+    response3 = client.post("/recipes/", json={"name": "Pancakes", "description": "Sweet treats.",
+        "ingredients": [{"ingredient_id": 1, "quantity": 4}, {"ingredient_id": 2, "quantity": 2}]})
+    assert response3.status_code == 200
     response4 = client.put("/recipes/1", json={"name": "Fluffy Pancakes", "description": "Very sweet treats."})
         #"ingredients": [{"ingredient_id": 1, "quantity": 4}, {"ingredient_id": 2, "quantity": 2}]})
     assert response4.status_code == 200
