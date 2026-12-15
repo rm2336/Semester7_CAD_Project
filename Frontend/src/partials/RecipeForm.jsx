@@ -34,7 +34,7 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
         setStatus('submitting');
 
         try {
-            const baseUrl = import.meta.env.VITE_API_URL;
+            const baseUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
             const response = await fetch(baseUrl + "/recipes/", {
                 method: 'POST',

@@ -23,7 +23,7 @@ export default function IngredientForm( {onFormSuccess} ) {
         setStatus('submitting');
 
         try {
-            const baseUrl = import.meta.env.VITE_API_URL;
+            const baseUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
             const response = await fetch(baseUrl + "/ingredients/", {
                 method: 'POST',

@@ -10,7 +10,7 @@ export default function TableViewer({ columns, data, endpoint, requestParameter,
     // Deleting an item
     const deleteRecord = async(itemId) => {
         try {
-            const baseUrl = import.meta.env.VITE_API_URL;
+            const baseUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
             const response = await fetch(baseUrl + endpoint + itemId, {
                 method: 'DELETE',
@@ -36,7 +36,7 @@ export default function TableViewer({ columns, data, endpoint, requestParameter,
     // Updating an item
     const updateRecord = async(itemId) => {
         try {
-            const baseUrl = import.meta.env.VITE_API_URL;
+            const baseUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
             console.log('Request parameter ', requestParameter);
             console.log('Request parameter 2 ', requestParameter2, ':', parameter1);
             console.log('Request parameter 3 ', requestParameter3, ':', parameter2);
