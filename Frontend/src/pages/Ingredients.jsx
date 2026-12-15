@@ -14,7 +14,7 @@ export default function Ingredients() {
   const [data, setData] = useState([]);
   const ingredientEndpoint = "/ingredients/";
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
   const fetchIngredients = async() => {
       fetch(`${API_URL}/ingredients/`)
