@@ -8,7 +8,7 @@ export default function TableViewer({ columns, data }) {
   );
 
   useEffect(() => {
-      const API_URL = import.meta.env.VITE_API_URL;
+      const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
     fetch(`${API_URL}/prices/`)
         .then((response) => response.json())
         .then((body) => {
