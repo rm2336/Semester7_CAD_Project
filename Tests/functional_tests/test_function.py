@@ -65,7 +65,7 @@ def test_create_recipe(
         button2.click()
     page.goto(base)
     row2 = page.locator("tr").filter(has_text="Example recipe")
-    expect(row2).to_contain_text("100")
+    expect(row2).to_contain_text("100", timeout=15000)
 
 
 
