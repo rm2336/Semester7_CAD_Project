@@ -114,7 +114,7 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
                     required
                     disabled={status === 'submitting'}
                 />
-                <label>Description</label>
+                <label for="description">Description</label>
                 <input
                     type="text"
                     id="description"
@@ -132,8 +132,8 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
             <input type="text" min="0" id="query" name="query" value={searchTerm} onChange={searchIngredients}  placeholder="Search ingredients"/>
             <ul>
                 {searchResults.map((item) => (
-                    <li key={item.id}>{item.name}
-                        <input type="checkbox" onChange={handleCheckbox(item.id)}
+                    <li key={item.id}><label for={item.name}>{item.name}</label>
+                        <input type="checkbox" onChange={handleCheckbox(item.id)} id={item.name}
                         checked={selectedIngredients.some((selected) => selected.ingredientId === item.id)} />
                         <input type="number" placeholder="Quantity" onChange={handleNumberInput(item.id)}/>
                     </li>
