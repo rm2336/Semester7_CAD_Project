@@ -27,7 +27,7 @@ jobs:
         run: uv sync --frozen
 
       - name: Run tests
-        run: uv run pytest Tests/input_validation -v
+        run: uv run pytest Tests/functional_test -v
         env:
           BASE_URL: ${{ vars.BASE_URL }}
           PYTHONPATH: .
