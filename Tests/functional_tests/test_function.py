@@ -5,6 +5,9 @@ from playwright.sync_api import Page, expect
 def test_create_ingredient(
         page: Page
 ):
+    page.on("request", lambda req: print("REQ:", req.method, req.url))
+    page.on("response", lambda res: print("RES:", res.request.method, res.status, res.url))
+    page.on("requestfailed", lambda req: print("FAIL:", req.method, req.url, req.failure))
     base = os.environ.get("BASE_URL", "http://localhost:5173").rstrip("/")
     page.goto(f"{base}/ingredients")
     textbox1 = page.get_by_placeholder("Enter name")
