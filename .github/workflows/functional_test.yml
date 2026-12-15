@@ -47,6 +47,7 @@ jobs:
           PYTHONPATH: .
           PYTHONUNBUFFERED: "1"
         run: |
+          export VITE_API_URL="${RAW_API_URL%/}"
           npm --prefix Frontend run dev -- --host 127.0.0.1 --port 5173 &
           trap "kill $! 2>/dev/null || true" EXIT
           curl --retry 30 --retry-connrefused --retry-delay 1 -s http://127.0.0.1:5173 > /dev/null
