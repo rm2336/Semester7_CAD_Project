@@ -5,7 +5,7 @@ from playwright.sync_api import Page, expect
 def test_create_ingredient(
         page: Page
 ):
-    base = os.environ.get("BASE_URL", "http://localhost:5173")
+    base = os.environ.get("BASE_URL", "http://localhost:5173").rstrip("/")
     page.goto(f"{base}/ingredients")
     textbox1 = page.get_by_placeholder("Enter name")
     textbox2 = page.get_by_placeholder("Enter price")
@@ -22,7 +22,7 @@ def test_create_ingredient(
 def test_create_recipe(
         page: Page
 ):
-    base = os.environ.get("BASE_URL", "http://localhost:5173")
+    base = os.environ.get("BASE_URL", "http://localhost:5173").rstrip("/")
     page.goto(f"{base}/ingredients")
     textbox1 = page.get_by_placeholder("Enter name")
     textbox2 = page.get_by_placeholder("Enter price")
