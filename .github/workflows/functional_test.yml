@@ -47,8 +47,9 @@ jobs:
           PYTHONPATH: .
           PYTHONUNBUFFERED: "1"
         run: |
-          export VITE_API_URL="${RAW_API_URL%/}"
+          printf 'VITE_API_URL=%s\n' "${RAW_API_URL%/}" > Frontend/.env.development.local
+          cat Frontend/.env.development.local
           npm --prefix Frontend run dev -- --host 127.0.0.1 --port 5173 &
-          trap "kill $! 2>/dev/null || true" EXIT
+          trap "kill $! 2>/dev/null || true; rm -f Frontend/.env.development.local" EXIT
           curl --retry 30 --retry-connrefused --retry-delay 1 -s http://127.0.0.1:5173 > /dev/null
-          uv run pytest Tests/functional_tests -v --tb=short
+          uv run pytest Tests/functional_tests -v -s --tb=short
