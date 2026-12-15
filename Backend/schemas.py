@@ -18,6 +18,9 @@ class RecipeBase(BaseModel):
 class RecipeCreate(RecipeBase):
     ingredients: list[RecipeIngredient] = Field(min_length=1)
 
+class RecipePut(RecipeBase):
+    pass
+
 class Recipe(RecipeBase):
     id: PositiveInt
 

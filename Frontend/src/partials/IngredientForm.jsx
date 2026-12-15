@@ -55,7 +55,7 @@ export default function IngredientForm( {onFormSuccess} ) {
 
     return (
         <div>
-            <h1>Add Ingredient</h1>
+            <h2>Add Ingredient</h2>
             <form onSubmit={handleSubmit}>
                 <label>Name</label>
                 <input

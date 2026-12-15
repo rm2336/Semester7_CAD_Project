@@ -117,7 +117,7 @@ def post_ingredient(ingredient: schemas.IngredientCreate, db: Session = Depends(
     return db_ingredient
 
 @app.put("/recipes/{recipeId}")
-def put_recipe(recipeId: int, recipe: schemas.RecipeCreate, db: Session=Depends(get_db)):
+def put_recipe(recipeId: int, recipe: schemas.RecipePut, db: Session=Depends(get_db)):
     db_item = db.query(models.Recipe).filter(models.Recipe.id == recipeId).first()
     if db_item is None:
         raise HTTPException(status_code=404, detail="Recipe not found.")

@@ -101,7 +101,7 @@ export default function RecipeForm({ onFormSuccess, ingredients = [] }) {
 
     return (
         <div>
-            <h1>Add Recipe</h1>
+            <h2>Add Recipe</h2>
             <form onSubmit={handleSubmit}>
                 <label>Name</label>
                 <input
