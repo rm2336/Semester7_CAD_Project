@@ -59,7 +59,7 @@ return (
             <div>
               <h1>Recipes</h1>
             </div>
-            <RecipeForm ingredients={data}/>git 
+            <RecipeForm ingredients={data}/>
             <TableViewer columns={recipeColumns} data={recipeData} endpoint={recipeEndpoint} requestParameter='recipeId' requestParameter2='name' requestParameter3='description'/>
           </section>
         </DefaultLayout>
